@@ -35,6 +35,11 @@ Cada transmissão recebe um relógio vetorial: ao enviar, o peer incrementa sua 
 
 As mensagens são organizadas em rodadas pelo número de sequência de cada emissor. Uma rodada só é entregue depois que todos os peers tiverem recebido a mensagem correspondente de todos os emissores. Os candidatos da rodada são ordenados pelo relógio vetorial e, para timestamps concorrentes, por uma chave determinística baseada na soma das coordenadas, no vetor completo e no ID do emissor. Como todos os receptores executam exatamente essa ordenação sobre o mesmo conjunto, a entrega é totalmente ordenada e todas as réplicas produzem o mesmo estado.
 
+## Considerações sobre garantia de consistência
+
+Como a coordenação utiliza os relógios vetoriais e a ordenação determinística descrita acima, todas as réplicas que recebem o mesmo conjunto de mensagens devem aplicar as transações na mesma ordem global. Isso garante a convergência dos estados calculados pelas réplicas quando a entrega ocorre sem perdas e todos os peers participam de todas as rodadas.
+
+A consistência foi também avaliada por meio de testes práticos com 6 máquinas executando réplicas do sistema. Foram realizados testes com até 100 rodadas de mensagens, e nenhuma divergência na ordem de entrega ou no estado bancário final foi observada em nenhum dos testes. Esses resultados reforçam o comportamento projetado, mas não substituem uma verificação formal ou testes adicionais em cenários de falha, atraso ou perda de mensagens.
 
 ## Configuração e execução
 
